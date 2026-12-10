@@ -1,5 +1,5 @@
 
-name: Senderb macOS Preflight
+name: Senderb macOS VST3 Build
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  inspect:
+  build:
     runs-on: macos-latest
 
     steps:
@@ -23,23 +23,31 @@ jobs:
           path: hise-source
           submodules: recursive
 
-      - name: Verify HISE version and dependencies
+      - name: Verify HISE and Xcode
         run: |
           echo "=== HISE VERSION ==="
           git -C hise-source describe --tags --exact-match
           git -C hise-source rev-parse HEAD
 
-          echo "=== JUCE SUBMODULE ==="
-          git -C hise-source submodule status
+          echo "=== XCODE ==="
+          xcodebuild -version
 
-          echo "=== HISE SDK ==="
+          echo "=== SDK ARCHIVE ==="
           test -f hise-source/tools/SDK/sdk.zip
-          echo "SDK archive found"
 
-      - name: Patch Windows paths for macOS
+      - name: Prepare SDK and patch Xcode projects
         run: |
+          set -e
+
           export HISE_ROOT="$GITHUB_WORKSPACE/hise-source"
 
+          echo "=== EXTRACT VST3 SDK ==="
+          unzip -q hise-source/tools/SDK/sdk.zip \
+            -d hise-source/tools/SDK
+
+          test -d "hise-source/tools/SDK/VST3 SDK"
+
+          echo "=== PATCH PROJECT PATHS ==="
           python3 - <<'PY'
           import os
           from pathlib import Path
@@ -53,37 +61,83 @@ jobs:
 
           for project in projects:
               content = project.read_text()
-              content = content.replace("C:/HISE-develop", str(hise))
+
+              content = content.replace(
+                  "C:/HISE-develop",
+                  str(hise)
+              )
+
+              # These project-generation placeholders have no
+              # verified external-library values in this workflow.
+              content = content.replace(
+                  "-l%OSX_EXTERNAL_LIBRARIES%",
+                  ""
+              )
+              content = content.replace(
+                  "%OSX_STATIC_LIBS%",
+                  ""
+              )
+
+              lines = [
+                  line for line in content.splitlines()
+                  if "%OSC_STATIC_LIB_FOLDER_" not in line
+              ]
+
+              content = "\n".join(lines) + "\n"
               project.write_text(content)
+
               print(f"Patched: {project}")
 
           PY
 
-          echo "=== CHECK REMAINING WINDOWS PATHS ==="
+          echo "=== VERIFY PROJECTS ==="
 
-          if grep -R -n 'C:/HISE-develop' \
+          if grep -R -n \
+            -E 'C:/HISE-develop|%OSX_|%OSC_' \
             Binaries/Builds/MacOSX/Senderb.xcodeproj \
             DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj; then
-            echo "ERROR: Windows paths remain"
+            echo "ERROR: Unresolved project paths or linker placeholders"
             exit 1
-          else
-            echo "SUCCESS: No Windows paths remain"
           fi
 
-          echo "=== SDK ARCHIVE CONTENTS ==="
-          unzip -Z1 hise-source/tools/SDK/sdk.zip | head -60
+          echo "Project paths and linker placeholders checked."
 
-      - name: Check Xcode
+      - name: Build Senderb VST3
         run: |
-          xcodebuild -version
-          xcodebuild -showsdks
+          set -o pipefail
 
-      - name: Inspect Senderb Xcode project
-        run: |
-          xcodebuild -list \
-            -project Binaries/Builds/MacOSX/Senderb.xcodeproj
+          xcodebuild \
+            -project Binaries/Builds/MacOSX/Senderb.xcodeproj \
+            -scheme "Senderb - VST3" \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/SenderbDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee "$RUNNER_TEMP/senderb-build.log"
 
-      - name: Inspect DSP Xcode project
+      - name: Locate and verify VST3
+        id: locate
         run: |
-          xcodebuild -list \
-            -project DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj
+          set -e
+
+          VST3_PATH="$(find \
+            Binaries/Builds/MacOSX \
+            -type d \
+            -name 'Senderb.vst3' \
+            -print -quit)"
+
+          if [ -z "$VST3_PATH" ]; then
+            echo "ERROR: Senderb.vst3 was not produced."
+            exit 1
+          fi
+
+          echo "VST3_PATH=$VST3_PATH"
+          echo "path=$VST3_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Upload macOS VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: Senderb-macOS-VST3
+          path: ${{ steps.locate.outputs.path }}
+          if-no-files-found: error
+          retention-days: 14
