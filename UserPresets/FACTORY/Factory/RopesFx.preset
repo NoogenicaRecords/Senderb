@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset Version="1.0.0">
+  <Content Processor="Interface">
+    <Control type="ScriptButton" id="PresetNext" value="0.0"/>
+    <Control type="ScriptComboBox" id="ComboBox1" value="3.0"/>
+    <Control type="ScriptButton" id="highpassfilter" value="0.0"/>
+    <Control type="ScriptButton" id="lowpassfilter" value="1.0"/>
+    <Control type="ScriptButton" id="PresetPrevious" value="0.0"/>
+    <Control type="ScriptSlider" id="DryKnob" value="-53.12675857543945"/>
+    <Control type="ScriptSlider" id="SendKnob" value="-1.599998474121094"/>
+    <Control type="ScriptSlider" id="WetKnob" value="0.0"/>
+    <Control type="ScriptSlider" id="DECAY" value="14.64043807983398"/>
+    <Control type="ScriptSlider" id="WIDTH" value="0.3951948583126068"/>
+    <Control type="ScriptSlider" id="SIZE" value="0.759638786315918"/>
+    <Control type="ScriptSlider" id="DAMP" value="0.8494906425476074"/>
+    <Control type="ScriptSlider" id="FilterFreq" value="7544.55224609375"/>
+    <Control type="ScriptSlider" id="FilterQ" value="2.796413660049438"/>
+    <Control type="ScriptSlider" id="GLOW" value="-44.51468658447266"/>
+    <Control type="ScriptSlider" id="DuckRelease" value="835.9479370117188"/>
+    <Control type="ScriptSlider" id="DuckAttack" value="684.2205810546875"/>
+    <Control type="ScriptSlider" id="DuckAmount" value="0.4201163351535797"/>
+    <Control type="ScriptSlider" id="ModDepth" value="0.5450988411903381"/>
+    <Control type="ScriptSlider" id="ModFeed" value="0.7436314225196838"/>
+    <Control type="ScriptSlider" id="ModRate" value="7.368906021118164"/>
+    <Control type="ScriptSlider" id="ModMix" value="0.5415711402893066"/>
+    <Control type="ScriptSlider" id="PREDELAY" value="35.85726165771484"/>
+  </Content>
+  <MidiAutomation/>
+  <MPEData Enabled="0"/>
+</Preset>

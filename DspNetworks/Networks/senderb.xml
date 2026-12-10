@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Network ID="senderb" Version="0.0.0">
+  <Node FactoryPath="container.chain" ID="senderb" Bypassed="0" Name="senderb"
+        ShowParameters="1">
+    <Nodes>
+      <Node ID="chain" FactoryPath="container.chain" Bypassed="0" Name="reverbchain">
+        <Nodes>
+          <Node ID="envelope_follower" FactoryPath="dynamics.envelope_follower"
+                Bypassed="0" Name="envelope_follower">
+            <ModulationTargets>
+              <Connection NodeId="pma" ParameterId="Value"/>
+            </ModulationTargets>
+            <ComplexData>
+              <DisplayBuffers>
+                <DisplayBuffer Index="-1"/>
+              </DisplayBuffers>
+            </ComplexData>
+            <Parameters>
+              <Parameter MinValue="1.0" MaxValue="1000.0" StepSize="1.0" SkewFactor="0.4495826664767695"
+                         ID="Attack" TextToValueConverter="Time" DefaultValue="10.0" Automated="1"/>
+              <Parameter MinValue="10.00000014901161" MaxValue="1000.0" StepSize="0.1000000014901161"
+                         SkewFactor="0.2313782125711441" ID="Release" TextToValueConverter="Time"
+                         DefaultValue="200.0000029802322" Automated="1"/>
+              <Parameter MinValue="0.0" MaxValue="1.0" StepSize="1.0" ID="ProcessSignal"
+                         Value="0.0"/>
+            </Parameters>
+          </Node>
+          <Node ID="split" FactoryPath="container.split" Bypassed="0" Name="split">
+            <Nodes>
+              <Node ID="chain1" FactoryPath="container.chain" Bypassed="0" Name="chain1">
+                <Nodes>
+                  <Node ID="gain" FactoryPath="core.gain" Bypassed="0" Name="dry">
+                    <Parameters>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                 SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                 Value="20.0"/>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                 Value="0.0"/>
+                    </Parameters>
+                  </Node>
+                </Nodes>
+                <Parameters/>
+              </Node>
+              <Node ID="chain2" FactoryPath="container.chain" Bypassed="0" Name="chain2">
+                <Nodes>
+                  <Node ID="gain1" FactoryPath="core.gain" Bypassed="0" Name="send">
+                    <Parameters>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                 SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                 Value="20.0"/>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                 Value="0.0"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="fix_delay" FactoryPath="core.fix_delay" Bypassed="0" Name="fix_delay">
+                    <Parameters>
+                      <Parameter MinValue="0.0" MaxValue="500.0000074505805" StepSize="0.1000000014901161"
+                                 SkewFactor="0.3010300099849701" ID="DelayTime" TextToValueConverter="Time"
+                                 DefaultValue="20.00000029802322" Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1024.0" StepSize="1.0" ID="FadeTime"
+                                 Value="512.0"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="dottoreverb" FactoryPath="project.dottoreverb" Bypassed="0"
+                        Name="dottoreverb">
+                    <Parameters>
+                      <Parameter MinValue="0.1000000014901161" MaxValue="20.0" ID="Decay" DefaultValue="4.0"
+                                 Automated="1" SkewFactor="0.5"/>
+                      <Parameter MinValue="0.0" MaxValue="0.9500000000000001" ID="Damping" DefaultValue="0.0005000000237487257"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.5" MaxValue="2.0" ID="Size" DefaultValue="1.0" Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Width" DefaultValue="1.0" Automated="1"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="jchorus" FactoryPath="jdsp.jchorus" Bypassed="0" Name="jchorus">
+                    <Parameters>
+                      <Parameter MinValue="0.0" MaxValue="100.0" ID="CentreDelay" TextToValueConverter="Time"
+                                 Value="7.0"/>
+                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Depth" TextToValueConverter="NormalizedPercentage"
+                                 DefaultValue="0.25" Automated="1"/>
+                      <Parameter MinValue="-1.0" MaxValue="1.0" ID="Feedback" TextToValueConverter="NormalizedPercentage"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="100.0" SkewFactor="0.3010300099849701"
+                                 ID="Rate" TextToValueConverter="Frequency" DefaultValue="1.0"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Mix" TextToValueConverter="NormalizedPercentage"
+                                 Automated="1"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="split1" FactoryPath="container.split" Bypassed="0" Name="split1">
+                    <Nodes>
+                      <Node ID="chain3" FactoryPath="container.chain" Bypassed="0" Name="chain3">
+                        <Nodes>
+                          <Node ID="pitch_shift" FactoryPath="fx.pitch_shift" Bypassed="0" Name="pitch_shift">
+                            <Parameters>
+                              <Parameter MinValue="0.25" MaxValue="4.0" SkewFactor="0.4306765496730804"
+                                         ID="FreqRatio" DefaultValue="1.0" Automated="1"/>
+                            </Parameters>
+                          </Node>
+                          <Node ID="gain3" FactoryPath="core.gain" Bypassed="0" Name="gain3">
+                            <Parameters>
+                              <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                         SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                         Automated="1"/>
+                              <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                         SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                         Value="20.0"/>
+                              <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                         SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                         Value="0.0"/>
+                            </Parameters>
+                          </Node>
+                        </Nodes>
+                        <Parameters/>
+                      </Node>
+                      <Node ID="chain4" FactoryPath="container.chain" Bypassed="0" Name="chain4">
+                        <Nodes>
+                          <Node ID="pitch_shift1" FactoryPath="fx.pitch_shift" Bypassed="0" Name="pitch_shift1">
+                            <Parameters>
+                              <Parameter MinValue="0.25" MaxValue="4.0" SkewFactor="0.4306765496730804"
+                                         ID="FreqRatio" DefaultValue="1.0" Automated="1"/>
+                            </Parameters>
+                          </Node>
+                          <Node ID="gain4" FactoryPath="core.gain" Bypassed="0" Name="gain4">
+                            <Parameters>
+                              <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                         SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                         Automated="1"/>
+                              <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                         SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                         Value="20.0"/>
+                              <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                         SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                         Value="0.0"/>
+                            </Parameters>
+                          </Node>
+                        </Nodes>
+                        <Parameters/>
+                      </Node>
+                      <Node ID="chain5" FactoryPath="container.chain" Bypassed="0" Name="chain5">
+                        <Nodes>
+                          <Node ID="pitch_shift2" FactoryPath="fx.pitch_shift" Bypassed="0" Name="pitch_shift2">
+                            <Parameters>
+                              <Parameter MinValue="0.25" MaxValue="4.0" SkewFactor="0.4306765496730804"
+                                         ID="FreqRatio" DefaultValue="1.0" Automated="1"/>
+                            </Parameters>
+                          </Node>
+                          <Node ID="gain5" FactoryPath="core.gain" Bypassed="0" Name="gain5">
+                            <Parameters>
+                              <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                         SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                         Automated="1"/>
+                              <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                         SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                         Value="20.0"/>
+                              <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                         SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                         Value="0.0"/>
+                            </Parameters>
+                          </Node>
+                        </Nodes>
+                        <Parameters/>
+                      </Node>
+                      <Node ID="chain6" FactoryPath="container.chain" Bypassed="0" Name="chain6">
+                        <Nodes/>
+                        <Parameters/>
+                      </Node>
+                    </Nodes>
+                    <Parameters/>
+                  </Node>
+                  <Node ID="fft" FactoryPath="analyse.fft" Bypassed="0" Name="fft">
+                    <ComplexData>
+                      <DisplayBuffers>
+                        <DisplayBuffer Index="0"/>
+                      </DisplayBuffers>
+                    </ComplexData>
+                    <Parameters/>
+                  </Node>
+                  <Node ID="biquad" FactoryPath="filters.biquad" Bypassed="0" Name="biquad">
+                    <ComplexData>
+                      <Filters>
+                        <Filter Index="-1"/>
+                      </Filters>
+                    </ComplexData>
+                    <Parameters>
+                      <Parameter MinValue="20.0" MaxValue="20000.0" SkewFactor="0.2299045622348785"
+                                 ID="Frequency" TextToValueConverter="Frequency" DefaultValue="1000.0"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.300000011920929" MaxValue="9.899999618530273" SkewFactor="0.2647178173065186"
+                                 ID="Q" DefaultValue="1.0" Automated="1"/>
+                      <Parameter MinValue="-18.0" MaxValue="18.0" ID="Gain" TextToValueConverter="Decibel"
+                                 Value="0.0"/>
+                      <Parameter MinValue="0.0" MaxValue="1.0" SkewFactor="0.3010300099849701"
+                                 ID="Smoothing" Value="0.009999999776482582"/>
+                      <Parameter MinValue="0.0" MaxValue="5.0" StepSize="1.0" ID="Mode" Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1.0" StepSize="1.0" ID="Enabled" Value="1.0"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="gain2" FactoryPath="core.gain" Bypassed="0" Name="gain2">
+                    <Parameters>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                 SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                 Value="20.0"/>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                 Value="0.0"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="pma1" FactoryPath="control.pma" Bypassed="0" Name="duckamountinvert">
+                    <ModulationTargets>
+                      <Connection NodeId="pma" ParameterId="Multiply"/>
+                    </ModulationTargets>
+                    <Parameters>
+                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Value" Automated="1"/>
+                      <Parameter MinValue="-1.0" MaxValue="1.0" ID="Multiply" Value="-1.0" DefaultValue="1.0"/>
+                      <Parameter MinValue="-1.0" MaxValue="1.0" ID="Add" Value="1.0" DefaultValue="0.0"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="pma" FactoryPath="control.pma" Bypassed="0" Name="pma">
+                    <ModulationTargets>
+                      <Connection NodeId="gain6" ParameterId="Gain"/>
+                    </ModulationTargets>
+                    <Parameters>
+                      <Parameter MinValue="0.0" MaxValue="1.0" ID="Value" Automated="1"/>
+                      <Parameter MinValue="-4.0" MaxValue="0.0" ID="Multiply" Automated="1"/>
+                      <Parameter MinValue="-1.0" MaxValue="1.0" ID="Add" Value="1.0" DefaultValue="0.0"/>
+                    </Parameters>
+                  </Node>
+                  <Node ID="gain6" FactoryPath="core.gain" Bypassed="0" Name="gain6">
+                    <Parameters>
+                      <Parameter MinValue="-59.99999940395355" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="Gain" TextToValueConverter="Decibel"
+                                 Automated="1"/>
+                      <Parameter MinValue="0.0" MaxValue="1000.0" StepSize="0.1000000014901161"
+                                 SkewFactor="0.3010300099849701" ID="Smoothing" TextToValueConverter="Time"
+                                 Value="20.0"/>
+                      <Parameter MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                                 SkewFactor="5.422270774841309" ID="ResetValue" TextToValueConverter="Decibel"
+                                 Value="0.0"/>
+                    </Parameters>
+                  </Node>
+                </Nodes>
+                <Parameters/>
+              </Node>
+            </Nodes>
+            <Parameters/>
+          </Node>
+        </Nodes>
+        <Parameters/>
+      </Node>
+    </Nodes>
+    <Parameters>
+      <Parameter ID="DRY" MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                 SkewFactor="5.422270774841309" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="" Value="-56.39999935030938" TextToValueConverter="Decibel">
+        <Connections>
+          <Connection NodeId="gain" ParameterId="Gain"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="SEND" MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                 SkewFactor="5.422270774841309" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="" TextToValueConverter="Decibel" Value="-0.7999985218048238">
+        <Connections>
+          <Connection NodeId="gain1" ParameterId="Gain"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="WET" MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                 SkewFactor="5.422270774841309" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="" TextToValueConverter="Decibel" Value="0.0">
+        <Connections>
+          <Connection NodeId="gain2" ParameterId="Gain"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="PREDELAY" MinValue="0.0" MaxValue="500.0000074505805" StepSize="0.1000000014901161"
+                 SkewFactor="0.3010300099849701" ModColour="0" ExternalModulation="Disabled"
+                 Value="10.00000014901161" TextToValueConverter="Time" DefaultValue="20.00000029802322">
+        <Connections>
+          <Connection NodeId="fix_delay" ParameterId="DelayTime"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="FILTERMODE" MinValue="0.0" MaxValue="5.0" StepSize="1.0"
+                 ModColour="0" ExternalModulation="Disabled" DefaultValue="" Value="5.0">
+        <Connections>
+          <Connection NodeId="biquad" ParameterId="Mode"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="FILTERFREQ" MinValue="20.0" MaxValue="20000.0" SkewFactor="0.2299045622348785"
+                 ModColour="0" ExternalModulation="Disabled" Value="1373.297729492188"
+                 TextToValueConverter="Frequency" DefaultValue="20000.0">
+        <Connections>
+          <Connection NodeId="biquad" ParameterId="Frequency"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="FILTER Q" MinValue="0.300000011920929" MaxValue="9.899999618530273"
+                 SkewFactor="0.2647178173065186" ModColour="0" ExternalModulation="Disabled"
+                 Value="0.300000011920929">
+        <Connections>
+          <Connection NodeId="biquad" ParameterId="Q"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="GLOW" MinValue="-100.0" MaxValue="0.0" StepSize="0.1000000014901161"
+                 SkewFactor="5.422270774841309" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="-100.0" Value="-8.499998636543765" TextToValueConverter="Decibel">
+        <Connections>
+          <Connection NodeId="gain3" ParameterId="Gain"/>
+          <Connection NodeId="gain4" ParameterId="Gain"/>
+          <Connection NodeId="gain5" ParameterId="Gain"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="P1" MinValue="0.25" MaxValue="4.0" SkewFactor="0.4306765496730804"
+                 ModColour="0" ExternalModulation="Disabled" DefaultValue="1.2599"
+                 Value="1.189200043678284">
+        <Connections>
+          <Connection NodeId="pitch_shift" ParameterId="FreqRatio"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="P2" MinValue="0.25" MaxValue="4.0" SkewFactor="0.4306765496730804"
+                 ModColour="0" ExternalModulation="Disabled" DefaultValue="1.4983"
+                 Value="1.498299956321716">
+        <Connections>
+          <Connection NodeId="pitch_shift1" ParameterId="FreqRatio"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="P3" MinValue="0.25" MaxValue="4.0" SkewFactor="0.4306765496730804"
+                 ModColour="0" ExternalModulation="Disabled" DefaultValue="2.0001"
+                 Value="1.781800031661987">
+        <Connections>
+          <Connection NodeId="pitch_shift2" ParameterId="FreqRatio"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="GLOWMODE" MinValue="1.0" MaxValue="16.0" ModColour="0" ExternalModulation="Disabled"
+                 Value="5.0" StepSize="1" DefaultValue="1.0">
+        <Connections/>
+      </Parameter>
+      <Parameter ID="DEPTH" MinValue="0.0" MaxValue="1.0" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="0.5" Value="0.2599999904632568">
+        <Connections>
+          <Connection NodeId="jchorus" ParameterId="Depth"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="FEEDBACK" MinValue="-1.0" MaxValue="1.0" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="" TextToValueConverter="NormalizedPercentage" Value="0.190654456615448">
+        <Connections>
+          <Connection NodeId="jchorus" ParameterId="Feedback"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="RATE" MinValue="0.0" MaxValue="100.0" SkewFactor="0.3010300099849701"
+                 ModColour="0" ExternalModulation="Disabled" DefaultValue="1.0"
+                 TextToValueConverter="Frequency" Value="0.0">
+        <Connections>
+          <Connection NodeId="jchorus" ParameterId="Rate"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="AMOUNT" MinValue="0.0" MaxValue="1.0" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="" Value="0.2899999916553497">
+        <Connections>
+          <Connection NodeId="jchorus" ParameterId="Mix"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="DUCK AMOUNT" MinValue="0.0" MaxValue="1.0" ModColour="0"
+                 ExternalModulation="Disabled" DefaultValue="" Value="0.2784704566001892">
+        <Connections>
+          <Connection NodeId="pma1" ParameterId="Value"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="ATTACK" MinValue="1.0" MaxValue="1000.0" StepSize="1.0" SkewFactor="0.4495826664767695"
+                 ModColour="0" ExternalModulation="Disabled" TextToValueConverter="Time"
+                 Value="10.0">
+        <Connections>
+          <Connection NodeId="envelope_follower" ParameterId="Attack"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="RELEASE" MinValue="10.00000014901161" MaxValue="1000.0" StepSize="0.1000000014901161"
+                 SkewFactor="0.2313782125711441" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="200.0000029802322" TextToValueConverter="Time"
+                 Value="595.6000088751315">
+        <Connections>
+          <Connection NodeId="envelope_follower" ParameterId="Release"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="DECAY" MinValue="0.1000000014901161" MaxValue="20.0" ModColour="0"
+                 ExternalModulation="Disabled" DefaultValue="20.0" Value="10.0"
+                 SkewFactor="0.5">
+        <Connections>
+          <Connection NodeId="dottoreverb" ParameterId="Decay"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="DAMPING" MinValue="0.0" MaxValue="0.9500000000000001" ModColour="0"
+                 ExternalModulation="Disabled" DefaultValue="" Value="0.7594811916351318">
+        <Connections>
+          <Connection NodeId="dottoreverb" ParameterId="Damping"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="SIZE" MinValue="0.5" MaxValue="2.0" ModColour="0" ExternalModulation="Disabled"
+                 DefaultValue="2.0" TextToValueConverter="" Value="0.7974950671195984">
+        <Connections>
+          <Connection NodeId="dottoreverb" ParameterId="Size"/>
+        </Connections>
+      </Parameter>
+      <Parameter ID="WIDTH" MinValue="0.0" MaxValue="1.0" ModColour="0" ExternalModulation="Disabled"
+                 Value="0.7067761421203613" TextToValueConverter="" DefaultValue="1.0">
+        <Connections>
+          <Connection NodeId="dottoreverb" ParameterId="Width"/>
+        </Connections>
+      </Parameter>
+    </Parameters>
+  </Node>
+</Network>

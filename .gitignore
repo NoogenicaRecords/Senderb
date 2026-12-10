@@ -1,0 +1,32 @@
+
+# Visual Studio build outputs
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+[Dd]ebug/
+[Rr]elease/
+[Aa]rm/
+[Aa]rm64/
+
+# Compiler intermediate files
+*.obj
+*.iobj
+*.ipdb
+*.pch
+*.pdb
+*.tlog
+*.lastbuildstate
+*.recipe
+
+# IDE files
+.vs/
+*.user
+*.suo
+
+# Large Windows library files
+Shared Code/senderb.lib
+Shared Code/abcd.lib
+
+# Compiled library files
+*.lib
