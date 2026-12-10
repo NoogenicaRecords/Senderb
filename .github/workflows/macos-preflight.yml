@@ -102,7 +102,7 @@ jobs:
 
           echo "Project paths and linker placeholders checked."
 
-      - name: Build Senderb VST3
+           - name: Build Senderb VST3
         run: |
           set -o pipefail
 
@@ -112,16 +112,20 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=macOS' \
             -derivedDataPath "$RUNNER_TEMP/SenderbDerivedData" \
+            CONFIGURATION_BUILD_DIR="$RUNNER_TEMP/SenderbBuild" \
+            DEPLOYMENT_LOCATION=NO \
+            DEPLOYMENT_POSTPROCESSING=NO \
+            DSTROOT="$RUNNER_TEMP/SenderbDSTROOT" \
             CODE_SIGNING_ALLOWED=NO \
             build | tee "$RUNNER_TEMP/senderb-build.log"
 
-      - name: Locate and verify VST3
+            - name: Locate and verify VST3
         id: locate
         run: |
           set -e
 
           VST3_PATH="$(find \
-            Binaries/Builds/MacOSX \
+            "$RUNNER_TEMP/SenderbBuild" \
             -type d \
             -name 'Senderb.vst3' \
             -print -quit)"
