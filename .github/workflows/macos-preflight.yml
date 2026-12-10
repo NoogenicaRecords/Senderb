@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   inspect:
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout Senderb
@@ -33,13 +33,9 @@ jobs:
           git -C hise-source submodule status
 
           echo "=== HISE SDK ==="
-          if [ -f hise-source/tools/SDK/sdk.zip ]; then
-            echo "SDK archive found"
-          else
-            echo "SDK archive not found"
-          fi
+          test -f hise-source/tools/SDK/sdk.zip
+          echo "SDK archive found"
 
-          
       - name: Patch Windows paths for macOS
         run: |
           export HISE_ROOT="$GITHUB_WORKSPACE/hise-source"
@@ -63,19 +59,19 @@ jobs:
 
           PY
 
-          echo "=== Remaining Windows paths ==="
+          echo "=== CHECK REMAINING WINDOWS PATHS ==="
+
           if grep -R -n 'C:/HISE-develop' \
             Binaries/Builds/MacOSX/Senderb.xcodeproj \
             DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj; then
             echo "ERROR: Windows paths remain"
             exit 1
           else
-            echo "No Windows paths remain"
+            echo "SUCCESS: No Windows paths remain"
           fi
 
-          echo "=== VST3 SDK archive contents ==="
-          unzip -Z1 hise-source/tools/SDK/sdk.zip | sed -n '1,60p'
-
+          echo "=== SDK ARCHIVE CONTENTS ==="
+          unzip -Z1 hise-source/tools/SDK/sdk.zip | head -60
 
       - name: Check Xcode
         run: |
@@ -91,13 +87,3 @@ jobs:
         run: |
           xcodebuild -list \
             -project DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj
-
-      - name: Find Windows paths
-        run: |
-          echo "=== Main project ==="
-          grep -n -i 'C:/HISE-develop' \
-            Binaries/Builds/MacOSX/Senderb.xcodeproj/project.pbxproj || true
-
-          echo "=== DSP project ==="
-          grep -n -i 'C:/HISE-develop' \
-            DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj/project.pbxproj || true
