@@ -10,9 +10,34 @@ permissions:
 jobs:
   inspect:
     runs-on: macos-15
+
     steps:
       - name: Checkout Senderb
         uses: actions/checkout@v4
+
+      - name: Checkout HISE 4.9.7
+        uses: actions/checkout@v4
+        with:
+          repository: christophhart/HISE
+          ref: v4.9.7
+          path: hise-source
+          submodules: recursive
+
+      - name: Verify HISE version and dependencies
+        run: |
+          echo "=== HISE VERSION ==="
+          git -C hise-source describe --tags --exact-match
+          git -C hise-source rev-parse HEAD
+
+          echo "=== JUCE SUBMODULE ==="
+          git -C hise-source submodule status
+
+          echo "=== HISE SDK ==="
+          if [ -f hise-source/tools/SDK/sdk.zip ]; then
+            echo "SDK archive found"
+          else
+            echo "SDK archive not found"
+          fi
 
       - name: Check Xcode
         run: |
@@ -38,4 +63,3 @@ jobs:
           echo "=== DSP project ==="
           grep -n -i 'C:/HISE-develop' \
             DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj/project.pbxproj || true
-
