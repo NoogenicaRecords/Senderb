@@ -39,6 +39,44 @@ jobs:
             echo "SDK archive not found"
           fi
 
+          
+      - name: Patch Windows paths for macOS
+        run: |
+          export HISE_ROOT="$GITHUB_WORKSPACE/hise-source"
+
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          hise = Path(os.environ["HISE_ROOT"]).resolve()
+
+          projects = [
+              Path("Binaries/Builds/MacOSX/Senderb.xcodeproj/project.pbxproj"),
+              Path("DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj/project.pbxproj"),
+          ]
+
+          for project in projects:
+              content = project.read_text()
+              content = content.replace("C:/HISE-develop", str(hise))
+              project.write_text(content)
+              print(f"Patched: {project}")
+
+          PY
+
+          echo "=== Remaining Windows paths ==="
+          if grep -R -n 'C:/HISE-develop' \
+            Binaries/Builds/MacOSX/Senderb.xcodeproj \
+            DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj; then
+            echo "ERROR: Windows paths remain"
+            exit 1
+          else
+            echo "No Windows paths remain"
+          fi
+
+          echo "=== VST3 SDK archive contents ==="
+          unzip -Z1 hise-source/tools/SDK/sdk.zip | sed -n '1,60p'
+
+
       - name: Check Xcode
         run: |
           xcodebuild -version
