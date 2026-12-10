@@ -113,6 +113,8 @@ jobs:
             DEPLOYMENT_LOCATION=NO \
             DEPLOYMENT_POSTPROCESSING=NO \
             DSTROOT="$RUNNER_TEMP/SenderbDSTROOT" \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO \
             build | tee "$RUNNER_TEMP/senderb-build.log"
 
