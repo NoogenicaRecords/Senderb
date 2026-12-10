@@ -1,0 +1,40 @@
+
+name: Senderb macOS Preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: macos-15
+    steps:
+      - name: Checkout Senderb
+        uses: actions/checkout@v4
+
+      - name: Check Xcode
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Inspect Senderb Xcode project
+        run: |
+          xcodebuild -list \
+            -project Binaries/Builds/MacOSX/Senderb.xcodeproj
+
+      - name: Inspect DSP Xcode project
+        run: |
+          xcodebuild -list \
+            -project DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj
+
+      - name: Find Windows paths
+        run: |
+          echo "=== Main project ==="
+          grep -n -i 'C:/HISE-develop' \
+            Binaries/Builds/MacOSX/Senderb.xcodeproj/project.pbxproj || true
+
+          echo "=== DSP project ==="
+          grep -n -i 'C:/HISE-develop' \
+            DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj/project.pbxproj || true
