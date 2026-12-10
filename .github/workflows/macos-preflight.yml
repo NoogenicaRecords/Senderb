@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   inspect:
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Senderb
