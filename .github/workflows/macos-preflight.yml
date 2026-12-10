@@ -38,3 +38,7 @@ jobs:
           echo "=== DSP project ==="
           grep -n -i 'C:/HISE-develop' \
             DspNetworks/Binaries/Builds/MacOSX/abcd.xcodeproj/project.pbxproj || true
+
+                  - name: Check HISE 4.9.7 tags
+        run: |
+          git ls-remote --tags https://github.com/christophhart/HISE.git | grep -E '4[._-]9[._-]7' || true
