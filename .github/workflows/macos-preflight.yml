@@ -67,8 +67,6 @@ jobs:
                   str(hise)
               )
 
-              # These project-generation placeholders have no
-              # verified external-library values in this workflow.
               content = content.replace(
                   "-l%OSX_EXTERNAL_LIBRARIES%",
                   ""
@@ -87,7 +85,6 @@ jobs:
               project.write_text(content)
 
               print(f"Patched: {project}")
-
           PY
 
           echo "=== VERIFY PROJECTS ==="
@@ -102,7 +99,7 @@ jobs:
 
           echo "Project paths and linker placeholders checked."
 
-           - name: Build Senderb VST3
+      - name: Build Senderb VST3
         run: |
           set -o pipefail
 
@@ -119,7 +116,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build | tee "$RUNNER_TEMP/senderb-build.log"
 
-            - name: Locate and verify VST3
+      - name: Locate and verify VST3
         id: locate
         run: |
           set -e
